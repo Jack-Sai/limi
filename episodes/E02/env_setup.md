@@ -12,9 +12,13 @@ conda activate limi
 # 2. 显卡自检（N 卡）
 nvidia-smi
 
-# 3. 安装 PyTorch（锁 2.14.1，CUDA 12.6 轮子，GTX 10 系～RTX 50 系通用）
+# 3. 安装 PyTorch（锁 2.14.1，按显卡二选一）
+#    RTX 50 系（Blackwell）：
+pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#    GTX 10 系 ～ RTX 40 系：
 pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
-# 无显卡：把末尾 cu126 换成 cpu
+#    无显卡：把末尾换成 cpu
+#    为什么分两档：CUDA 13 不认 10 系老卡，cu126 不认 50 系新卡
 
 # 4. 环境自检
 python shared/env_check.py
@@ -28,11 +32,12 @@ python shared/env_check.py
 | # | 现象 | 原因与解法 |
 |---|------|-----------|
 | 1 | `conda 不是内部或外部命令` | 安装时没勾 Add to PATH。重装并勾选，或改用开始菜单的 Anaconda Prompt |
-| 2 | pip 下载慢 | 普通库加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`；PyTorch 本体保持官方 index-url（2GB+ 大文件，错峰下载更快） |
-| 3 | `CUDA available: False` | ① 显卡驱动太旧 → 到 NVIDIA 官网更新驱动；② 装成了 CPU 版 → 按上面第 3 条命令重装 |
-| 4 | `nvidia-smi` 报错 | 非 N 卡（A 卡/核显）属正常，直接用 Kaggle 云方案 |
-| 5 | Kaggle 手机验证码收不到 | 换时段重试，或换邮箱重新注册；必须完成 Phone Verification 才能用 GPU |
-| 6 | Kaggle 提示配额用完 | 每周自动重置（30 小时/周），不用慌 |
+| 2 | 首次 `conda create` 要求接受 ToS | 新版 conda（25.x+）首次使用需运行提示中给出的 `conda tos accept --override-channels --channel ...` 三条命令后重试 |
+| 3 | pip 下载慢 | 普通库加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`；PyTorch 本体保持官方 index-url（2GB+ 大文件，错峰下载更快） |
+| 4 | `CUDA available: False` | ① 显卡驱动太旧 → 到 NVIDIA 官网更新驱动；② CUDA 变体装错（50 系装了 cu126）→ 按速查第 3 条重装；③ 装成了 CPU 版 → 重装 |
+| 5 | `nvidia-smi` 报错 | 非 N 卡（A 卡/核显）属正常，直接用 Kaggle 云方案 |
+| 6 | Kaggle 手机验证码收不到 | 换时段重试，或换邮箱重新注册；必须完成 Phone Verification 才能用 GPU |
+| 7 | Kaggle 提示配额用完 | 每周自动重置（30 小时/周），不用慌 |
 
 ## 三、Kaggle 快速通道
 

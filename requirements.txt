@@ -1,8 +1,11 @@
 # 全系列核心依赖版本锁定（第 0 季）
 # 注意：PyTorch 必须按 CUDA 变体安装，仅 pip install -r 装不到 GPU 版！
-# 正确安装命令见 episodes/E02/env_setup.md，或直接运行：
-#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
-# （无显卡用户把 cu126 换成 cpu；GTX 10 系～RTX 50 系均适用 cu126）
+# 按显卡二选一（详见 episodes/E02/env_setup.md）：
+#   RTX 50 系（Blackwell）:
+#     pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#   GTX 10 系 ～ RTX 40 系:
+#     pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+#   无显卡：把末尾换成 cpu
 torch==2.14.1
 numpy>=1.26
 tqdm>=4.66
